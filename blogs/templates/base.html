@@ -4,7 +4,37 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Django Blog - Professional Editorial</title>
+        <title>{% block title %}Django Blog - Professional Editorial{% endblock %}</title>
+        <meta name="description" content="{% block meta_description %}Explore insightful articles, tutorials, and editorial stories on Django Blog.{% endblock %}" />
+        <meta name="robots" content="{% block meta_robots %}index, follow{% endblock %}" />
+        <link rel="canonical" href="{% block canonical_url %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endblock %}" />
+
+        {% block open_graph %}
+        <meta property="og:site_name" content="Django Blog" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Django Blog - Professional Editorial" />
+        <meta property="og:description" content="Explore insightful articles, tutorials, and editorial stories on Django Blog." />
+        <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Django Blog - Professional Editorial" />
+        <meta name="twitter:description" content="Explore insightful articles, tutorials, and editorial stories on Django Blog." />
+        {% endblock %}
+
+        {% block structured_data %}
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Django Blog",
+            "url": "{{ request.scheme }}://{{ request.get_host }}/",
+            "potentialAction": {
+                "@type": "SearchAction",
+                "target": "{{ request.scheme }}://{{ request.get_host }}{% url 'search' %}?keyword={search_term_string}",
+                "query-input": "required name=search_term_string"
+            }
+        }
+        </script>
+        {% endblock %}
 
         <script src="https://cdn.tailwindcss.com"></script>
 

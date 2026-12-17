@@ -29,8 +29,9 @@ SECRET_KEY = config('SECRET_KEY')
 # Local system me True rahega, aur Render par .env se False set kar sakte hain security ke liye.
 DEBUG = config('DEBUG', default=True, cast=bool)
 
-# Render ka URL (jaise app.onrender.com) request allow karne ke liye ALLOWED_HOSTS me '*' set kiya hai.
+# Render / Vercel hosts allow karne ke liye ALLOWED_HOSTS aur CSRF_TRUSTED_ORIGINS env se load hote hain.
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='*', cast=Csv())
+CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='https://*.vercel.app', cast=Csv())
 
 
 
@@ -43,6 +44,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sitemaps',
     'cloudinary_storage',
     'cloudinary',
     'blogs',
@@ -141,6 +143,7 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 # WhiteNoise & Cloudinary Storage Settings
 WHITENOISE_MANIFEST_STRICT = False
+WHITENOISE_USE_FINDERS = True
 STATICFILES_STORAGE = "whitenoise.storage.CompressedStaticFilesStorage"
 
 CLOUDINARY_STORAGE = {

@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 
+{% block title %}Search{% if keyword %}: {{ keyword }}{% endif %} | Django Blog{% endblock %}
+{% block meta_description %}Search results{% if keyword %} for "{{ keyword }}"{% endif %} on Django Blog.{% endblock %}
+{% block meta_robots %}noindex, follow{% endblock %}
+
 {% block content %}
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
@@ -8,7 +12,7 @@
 
         <div class="lg:col-span-8 space-y-8">
             <div class="flex items-center justify-between mb-8">
-                <h2 class="text-2xl font-serif font-bold text-[#F59E0B]">Search Terms - {{keyword}}</h2>
+                <h1 class="text-2xl font-serif font-bold text-[#F59E0B]">Search Terms - {{keyword}}</h1>
             </div>
 
             <div class="space-y-6">
@@ -17,7 +21,7 @@
                 <article class="group flex flex-col sm:flex-row gap-6 items-center bg-white p-4 rounded-2xl border border-transparent hover:border-slate-200 hover:shadow-sm transition">
                     <div class="w-full sm:w-48 h-32 rounded-xl overflow-hidden flex-shrink-0">
                         <img src="{{post.featured_image.url}}"
-                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Coffee">
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="{{ post.title }}">
                     </div>
                     <div class="w-full space-y-2">
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-400">{{post.category}}</span>
@@ -32,7 +36,7 @@
                 </article>
                 {% endfor %}
                 {% else %}
-                    <h1 class="font-bold text-2xl">Not Found Any Post</h1>
+                    <h2 class="font-bold text-2xl">Not Found Any Post</h2>
                 {% endif %}
 
             </div>
